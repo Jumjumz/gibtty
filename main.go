@@ -1,7 +1,7 @@
 package main
 
-import "fmt"
+import "gibtty/internals"
 
 func main() {
-	fmt.Println("Hello from Gibtty!")
+	internals.HelloFromGibtty()
 }
