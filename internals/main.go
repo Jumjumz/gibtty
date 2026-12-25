@@ -3,9 +3,9 @@ package internals
 import "fmt"
 
 func HelloFromGibtty() {
-	fmt.Println(helloText())
+	fmt.Println(helloText("Hello"))
 }
 
-func helloText() string {
-	return "Hello From Gibtty"
+func helloText(greeting string) string {
+	return greeting + " From Gibtty"
 }
