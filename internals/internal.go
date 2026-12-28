@@ -1,11 +1,16 @@
 package internals
 
-import "fmt"
+import (
+	"fmt"
+	"io"
+)
 
-func HelloFromGibtty() {
-	fmt.Println(helloText("Hello"))
+// println wrapper
+func PrintMessage(message string) {
+	fmt.Println(message)
 }
 
-func helloText(greeting string) string {
-	return greeting + " From Gibtty"
+// fprintln wrapper
+func ServerMessage(io io.Writer, message string) {
+	fmt.Fprintln(io, message)
 }
