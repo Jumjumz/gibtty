@@ -1,7 +1,7 @@
 package main
 
 import (
-	"gibtty/internals"
+	"gibtty/internal"
 	"net/http"
 )
 
