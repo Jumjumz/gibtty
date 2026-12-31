@@ -2,23 +2,22 @@ package main
 
 import (
 	"gibtty/internal"
-	"log"
 	"net/http"
 )
 
 // NOTE:executable for the gibtty program
 func main() {
-	// NOTE:simple port connection and server creation
-	// TODO:create a server using server mux
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		internal.ServerMessage(w, "Gibtty server is now running!")
+	// NOTE:server creation with new serve mux
+	gibtty := http.NewServeMux()
+	gibtty.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
+		internal.ServerMessage(w, "Gibtty server running in home route")
 	})
 
 	port := ":8080"
 	internal.PrintMessage("Gibtty server " + port)
 
-	err := http.ListenAndServe(port, nil)
+	err := http.ListenAndServe(port, gibtty)
 	if err != nil {
-		log.Fatal(err)
+		internal.LogFatalError(err)
 	}
 }
